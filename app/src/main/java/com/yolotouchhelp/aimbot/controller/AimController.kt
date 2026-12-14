@@ -395,7 +395,7 @@ class AimController(
             aimingState.lastMoveY = moveY
             aimingState.prevErrorX = errorX
             aimingState.prevErrorY = errorY
-            val maxPerFrame = 1200f
+            val maxPerFrame = 35f
             val moveDist = Math.sqrt((moveX * moveX + moveY * moveY).toDouble()).toFloat()
             if (moveDist > maxPerFrame) {
                 moveX = moveX / moveDist * maxPerFrame
@@ -403,8 +403,8 @@ class AimController(
             }
             aimingState.centerX += moveX
             aimingState.centerY += moveY
-            val clamped = clampToAimArea()
-            if (!clamped && applyDragSafety()) return
+            // val clamped = clampToAimArea()
+// if (!clamped && applyDragSafety()) return
             touchClient()?.moveTo(aimingState.centerX.toInt(), aimingState.centerY.toInt())
         }
     }
