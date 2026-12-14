@@ -323,7 +323,7 @@ g_screen_h = h;
 g_rotation = normalizeRotation(rotation);
 }
 void touch_down(int slot, int id, int screenX, int screenY) {
-std::lock_guardstd::mutex guard(g_mutex);
+std::lock_guard<std::mutex> guard(g_mutex);
 if (!g_initialized || g_devices.empty()) return;
 int safeSlot = std::clamp(slot, 0, maxF - 1);
 float tx, ty;
@@ -334,7 +334,7 @@ g_devices[0].fingers[safeSlot].isDown = true;
 upload();
 }
 void touch_move(int slot, int screenX, int screenY) {
-std::lock_guardstd::mutex guard(g_mutex);
+std::lock_guard<std::mutex> guard(g_mutex);
 if (!g_initialized || g_devices.empty()) return;
 int safeSlot = std::clamp(slot, 0, maxF - 1);
 float tx, ty;
@@ -343,7 +343,7 @@ g_devices[0].fingers[safeSlot].pos = Vec2(tx, ty);
 upload();
 }
 void touch_up(int slot) {
-std::lock_guardstd::mutex guard(g_mutex);
+std::lock_guard<std::mutex> guard(g_mutex);
 if (!g_initialized || g_devices.empty()) return;
 int safeSlot = std::clamp(slot, 0, maxF - 1);
 g_devices[0].fingers[safeSlot].isDown = false;
