@@ -479,7 +479,7 @@ bool touch_init(int screenW, int screenH) {
     closeTouchLocked();
 
     Vec2 size(static_cast<float>(screenW), static_cast<float>(screenH));
-    g_screenSize = size.x > size.y ? size : Vec2(size.y, size.x);
+    g_screenSize = size.x < size.y ? size : Vec2(size.y, size.x);
     g_screen_w = screenW;
     g_screen_h = screenH;
 
@@ -512,6 +512,7 @@ bool touch_init(int screenW, int screenH) {
 
     int touchMaxX = g_devices[0].absX.maximum;
     int touchMaxY = g_devices[0].absY.maximum;
+if (touchMaxX > touchMaxY) std::swap(touchMaxX, touchMaxY);
     if (!createUinputDevice(touchMaxX, touchMaxY, g_devices[0].fd)) {
         closeTouchLocked();
         return false;
