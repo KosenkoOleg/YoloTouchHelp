@@ -16,7 +16,7 @@ import com.yolotouchhelp.aimbot.IRemoteInjector;
 
 public class RemoteInjectorService extends IRemoteInjector.Stub {
     private static final String TAG = "RemoteInjector";
-    private static final int BG_ID = 10;
+    private static final int BG_ID = 9;
     private static final int INJECT_MODE_ASYNC = 0;
 
     private Method injectMethod;
@@ -155,8 +155,7 @@ public class RemoteInjectorService extends IRemoteInjector.Stub {
         if (!available) return;
         try {
             long now = SystemClock.uptimeMillis();
-            int tapId = 7 + ((int)(Math.random() * 3));
-            if (tapId == lastTapId) tapId = (tapId + 1) % 10 + 7;
+            int tapId = 8;
             lastTapId = tapId;
 
             if (uinputFd >= 0) {
@@ -186,8 +185,7 @@ public class RemoteInjectorService extends IRemoteInjector.Stub {
         if (!available) return;
         try {
             long now = SystemClock.uptimeMillis();
-            int tapId = 7 + ((int)(Math.random() * 3));
-            if (tapId == lastTapId) tapId = (tapId + 1) % 10 + 7;
+            int tapId = 8;
             lastTapId = tapId;
 
             if (uinputFd >= 0) {
