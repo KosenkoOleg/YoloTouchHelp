@@ -391,7 +391,7 @@ static bool createUinputDevice(int screenX, int screenY, int sourceFd) {
 static void closeTouchLocked() {
     if (!g_initialized) return;
     for (auto& device : g_devices) {
-        ioctl(device.fd, EVIOCGRAB, UNGRAB);
+        //ioctl(device.fd, EVIOCGRAB, UNGRAB);
         close(device.fd);
         device.fd = 0;
     }
@@ -499,7 +499,7 @@ bool touch_init(int screenW, int screenH) {
         if (ioctl(fd, EVIOCGABS(ABS_MT_POSITION_X), &device.absX) == 0 &&
             ioctl(fd, EVIOCGABS(ABS_MT_POSITION_Y), &device.absY) == 0) {
             device.fd = fd;
-            ioctl(fd, EVIOCGRAB, GRAB);
+            //ioctl(fd, EVIOCGRAB, GRAB);
             g_devices.push_back(device);
             LOGD("touch device %s max=%d,%d", path, device.absX.maximum, device.absY.maximum);
         } else {
@@ -542,6 +542,7 @@ bool touch_is_initialized(void) { return g_initialized; }
 int  touch_get_output_fd(void)   { return g_outputFd; }
 
 void touch_start_readers(void) {
+    return;
     if (g_running) return;
     if (!g_initialized) return;
 
@@ -627,6 +628,7 @@ bool touch_is_finger_in_joystick_zone(void) {
 }
 
 bool touch_lift_joystick_finger(void) {
+return false;
     std::lock_guard<std::mutex> guard(g_mutex);
     if (!g_initialized || g_devices.empty()) return false;
 
